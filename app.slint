@@ -1,0 +1,32 @@
+import { Button, SpinBox } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    title: "Rozrost ziaren CA";
+    preferred-width: 700px;
+    preferred-height: 760px;
+
+    in property <image> frame;
+    in-out property <int> n_seeds: 30;
+    callback reset();
+    callback step();
+    callback run();
+    callback stop();
+
+    VerticalLayout {
+        padding: 8px;
+        spacing: 8px;
+        Image {
+            source: root.frame;
+            image-rendering: pixelated;
+            vertical-stretch: 1;
+        }
+        HorizontalLayout {
+            spacing: 8px;
+            SpinBox { value <=> root.n_seeds; minimum: 1; maximum: 1000; }
+            Button { text: "Reset"; clicked => { root.reset(); } }
+            Button { text: "Krok"; clicked => { root.step(); } }
+            Button { text: "Start"; clicked => { root.run(); } }
+            Button { text: "Stop"; clicked => { root.stop(); } }
+        }
+    }
+}
